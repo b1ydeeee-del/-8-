@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>С 8 Марта!</title>
+    <style>
+        body{font-family:Arial;background:#ffe6f0;text-align:center;padding:50px}
+        button{background:#ff6f91;color:white;padding:15px 30px;border:none;border-radius:30px;font-size:20px;cursor:pointer}
+        input,select{padding:10px;margin:10px;border-radius:20px;border:2px solid #ffb6b9}
+        #output{margin-top:30px;padding:20px;background:white;border-radius:20px}
+        .confetti{position:fixed;top:-10px;width:10px;height:10px;background:red;animation:fall 3s linear}
+        @keyframes fall{to{transform:translateY(100vh)}}
+    </style>
+</head>
+<body>
+    <h1>💟 С 8 МАРТА! 💟</h1>
+    <input id="name" placeholder="Имя">
+    <select id="role">
+        <option>мама</option>
+        <option>сестра</option>
+    </select>
+    <button onclick="generate()">НАЖМИ МЕНЯ!</button>
+    <div id="output"></div>
+
+    <script>
+        function generate() {
+            let name = document.getElementById('name').value || 'дорогая';
+            let role = document.getElementById('role').value;
+            let texts = ['Ты лучшая! 💖', 'Счастья тебе! 💕', 'Ты прекрасна! 💗'];
+            let text = texts[Math.floor(Math.random() * texts.length)];
+            document.getElementById('output').innerHTML = `С 8 марта, ${role} ${name}! ${text}`;
+            
+            for(let i=0;i<30;i++) {
+                let c = document.createElement('div');
+                c.className = 'confetti';
+                c.style.left = Math.random()*100+'%';
+                c.style.background = 'hsl('+Math.random()*360+',100%,60%)';
+                document.body.appendChild(c);
+                setTimeout(()=>c.remove(),3000);
+            }
+        }
+    </script>
+</body>
+</html>
